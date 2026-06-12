@@ -347,27 +347,27 @@ DELETE /reservas/:id
 
 ## Tela de referência
 
-![Tela de referência](wireframes/1.png)
+![Tela de referência](WIREFRAMES/ref.png)
 
-## Tela de Inicial
+## Tela Inicial
 
-![Tela de Inicial](wireframes/2.png)
+![Tela de Inicial](WIREFRAMES/1.png)
 
 ## Cadastro de Quarto
 
-![Cadastro de Quarto](wireframes/3.png)
+![Cadastro de Quarto](WIREFRAMES/2.png)
 
 ## Reservas por quarto
 
-![Tela de Reservas por quarto](wireframes/4.png)
+![Tela de Reservas por quarto](WIREFRAMES/3.png)
 
-## Lista de reservas
+## Cadastro de reservas
 
-![Tela de Reservas por quarto](5.png)
+![Tela de Reservas por quarto](WIREFRAMES/4.png)
 
-## Cadastro de Reserva
+## Sobre
 
-![Cadastro de Reserva](wireframes/6.png)
+![Cadastro de Reserva](WIREFRAMES/6.png)
 
 ---
 
@@ -385,9 +385,3 @@ A pasta `docs` contém:
 **Isabelle Borges**
 
 Projeto desenvolvido para fins acadêmicos como atividade prática da disciplina de Desenvolvimento Web.
-
----
-
-# 📚 Licença
-
-Projeto desenvolvido exclusivamente para fins educacionais.
