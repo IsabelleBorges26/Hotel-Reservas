@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.menu-lateral {
+  width: 200px;
+  background-color: #1a2744;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-hotel {
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.links-navegacao {
+  padding-top: 15px;
+}
+
+.link-menu {
+  display: block;
+  padding: 12px 20px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.link-menu:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.link-menu.ativo {
+  background-color: #2563eb;
+  color: white;
+}
+
+.conteudo-principal {
+  flex: 1;
+  padding: 30px;
+}
+
+.cabecalho-pagina {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.subtitulo {
+  font-size: 13px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.tabela-dados {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.tabela-dados th {
+  background-color: #f8f9fa;
+  padding: 12px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 2px solid #ddd;
+}
+
+.tabela-dados td {
+  padding: 12px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.botao-azul {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.botao-azul:hover {
+  background-color: #1d4fd8;
+}
+
+.botao-ver-reservas {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botao-excluir-linha {
+  background-color: white;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botao-excluir-linha:hover {
+  background-color: #fef2f2;
+}
+
+.botao-cinza {
+  background-color: white;
+  color: #333;
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.botao-vermelho {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.botao-largura-total {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   ALTERADO: Caixa do formulário de cadastro ocupando a largura total disponível
+   ========================================================================== */
+.caixa-formulario {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  width: 100%; /* Faz ocupar toda a largura do .conteudo-principal */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Um detalhe extra para ficar bonito */
+}
+
+.grupo-campo {
+  margin-bottom: 15px;
+}
+
+.grupo-campo label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.grupo-campo input,
+.grupo-campo select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.fundo-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.janela-modal {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  width: 350px;
+  text-align: center;
+}
+
+.botoes-modal {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.botoes-modal button {
+  flex: 1;
+}
