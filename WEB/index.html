@@ -2,36 +2,35 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hotel Reservas</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
   <div class="layout">
 
-    <aside class="menu-lateral">
+    <div class="menu-lateral">
       <div class="logo-hotel">
         <h1>Hotel Reservas</h1>
       </div>
-      <nav class="links-navegacao">
-        <a href="#" class="link-menu ativo" id="menu-quartos" onclick="mostrarTela('tela-lista-quartos')">QUARTOS</a>
-        <a href="#" class="link-menu" id="menu-reservas" onclick="mostrarTela('tela-reservas-info')">RESERVAS</a>
-        <a href="#" class="link-menu" id="menu-sobre" onclick="mostrarTela('tela-sobre')">SOBRE</a>
-      </nav>
-    </aside>
+      <div class="links-navegacao">
+        <a href="#" class="link-menu ativo" onclick="mostrarTela('tela-quartos')">QUARTOS</a>
+        <a href="#" class="link-menu" onclick="mostrarTela('tela-reservas')">RESERVAS</a>
+        <a href="#" class="link-menu" onclick="mostrarTela('tela-sobre')">SOBRE</a>
+      </div>
+    </div>
 
-    <main class="conteudo-principal">
-
-      <section id="tela-lista-quartos">
+    <div class="conteudo-principal">
+      <div id="tela-quartos">
         <div class="cabecalho-pagina">
           <div>
             <h2>Quartos Cadastrados</h2>
             <p class="subtitulo">Gerencie os quartos do hotel</p>
           </div>
-          <button class="botao-azul" onclick="mostrarTela('tela-cadastro-quarto')">+ Novo Quarto</button>
+          <button class="botao-azul" onclick="mostrarTela('tela-novo-quarto')">+ Novo Quarto</button>
         </div>
 
         <table class="tabela-dados">
@@ -42,15 +41,11 @@
               <th>Ações</th>
             </tr>
           </thead>
-          <tbody id="lista-quartos-linhas">
-            <tr>
-              <td colspan="3">Carregando quartos...</td>
-            </tr>
-          </tbody>
+          <tbody id="lista-quartos"></tbody>
         </table>
-      </section>
+      </div>
 
-      <section id="tela-cadastro-quarto" style="display:none;">
+      <div id="tela-novo-quarto" style="display:none;">
         <div class="caixa-formulario">
           <h2>Cadastro de Quarto</h2>
           <p class="subtitulo">Informe os dados do novo quarto</p>
@@ -58,12 +53,12 @@
 
           <div class="grupo-campo">
             <label>Número do Quarto</label>
-            <input type="text" id="campo-numero-quarto" placeholder="Ex: 101" />
+            <input type="text" id="numero-quarto" placeholder="Ex: 101">
           </div>
 
           <div class="grupo-campo">
             <label>Tipo do Quarto</label>
-            <select id="campo-tipo-quarto">
+            <select id="tipo-quarto">
               <option value="">Selecione o tipo</option>
               <option value="Standard">Standard</option>
               <option value="Luxo">Luxo</option>
@@ -71,18 +66,18 @@
             </select>
           </div>
 
-          <button class="botao-azul botao-largura-total" onclick="salvarNovoQuarto()">Cadastrar</button>
-          <button class="botao-cinza botao-largura-total" onclick="mostrarTela('tela-lista-quartos')">Voltar</button>
+          <button class="botao-azul botao-largura-total" onclick="salvarQuarto()">Cadastrar</button>
+          <button class="botao-cinza botao-largura-total" onclick="mostrarTela('tela-quartos')">Voltar</button>
         </div>
-      </section>
+      </div>
 
-      <section id="tela-reservas-quarto" style="display:none;">
+      <div id="tela-reservas-quarto" style="display:none;">
         <div class="cabecalho-pagina">
           <div>
-            <h2 id="titulo-quarto-atual">Reservas do Quarto</h2>
-            <p class="subtitulo" id="subtitulo-tipo-quarto">Tipo: </p>
+            <h2 id="titulo-quarto">Reservas do Quarto</h2>
+            <p class="subtitulo" id="tipo-quarto-atual"></p>
           </div>
-          <button class="botao-azul" onclick="mostrarTela('tela-cadastro-reserva')">+ Nova Reserva</button>
+          <button class="botao-azul" onclick="mostrarTela('tela-nova-reserva')">+ Nova Reserva</button>
         </div>
 
         <table class="tabela-dados">
@@ -95,44 +90,40 @@
               <th>Ações</th>
             </tr>
           </thead>
-          <tbody id="lista-reservas-linhas">
-            <tr>
-              <td>Carregando reservas...</td>
-            </tr>
-          </tbody>
+          <tbody id="lista-reservas-quarto"></tbody>
         </table>
 
         <br>
-        <button class="botao-cinza" onclick="mostrarTela('tela-lista-quartos')">Voltar</button>
-      </section>
+        <button class="botao-cinza" onclick="mostrarTela('tela-quartos')">Voltar</button>
+      </div>
 
-      <section id="tela-cadastro-reserva" style="display:none;">
+      <div id="tela-nova-reserva" style="display:none;">
         <div class="caixa-formulario">
           <h2>Cadastro de Reserva</h2>
-          <p class="subtitulo" id="subtitulo-reserva-quarto">Quarto: </p>
+          <p class="subtitulo" id="subtitulo-quarto-reserva"></p>
           <br>
 
           <div class="grupo-campo">
             <label>Nome do Hóspede</label>
-            <input type="text" id="campo-nome-hospede" placeholder="Ex: João da Silva" />
+            <input type="text" id="nome-hospede" placeholder="Ex: João da Silva">
           </div>
 
           <div class="grupo-campo">
             <label>Data de Entrada</label>
-            <input type="date" id="campo-data-entrada" />
+            <input type="date" id="data-entrada">
           </div>
 
           <div class="grupo-campo">
             <label>Data de Saída</label>
-            <input type="date" id="campo-data-saida" />
+            <input type="date" id="data-saida">
           </div>
 
-          <button class="botao-azul botao-largura-total" onclick="salvarNovaReserva()">Cadastrar Reserva</button>
+          <button class="botao-azul botao-largura-total" onclick="salvarReserva()">Cadastrar Reserva</button>
           <button class="botao-cinza botao-largura-total" onclick="mostrarTela('tela-reservas-quarto')">Voltar</button>
         </div>
-      </section>
+      </div>
 
-      <section id="tela-reservas-info" style="display:none;">
+      <div id="tela-reservas" style="display:none;">
         <div class="cabecalho-pagina">
           <div>
             <h2>Todas as Reservas</h2>
@@ -149,42 +140,32 @@
               <th>Saída</th>
             </tr>
           </thead>
-          <tbody id="lista-todas-reservas">
-            <tr>
-              <td colspan="4">Carregando...</td>
-            </tr>
-          </tbody>
+          <tbody id="lista-todas-reservas"></tbody>
         </table>
-      </section>
+      </div>
 
-      <section id="tela-sobre" style="display:none;">
+      <div id="tela-sobre" style="display:none;">
         <div class="caixa-formulario">
           <h2>Sobre o Hotel Reservas</h2>
           <p class="subtitulo">Conheça um pouco mais sobre a nossa estrutura</p>
           <br>
-          <p style="line-height: 1.6; color: #555; margin-bottom: 15px;">
-            O <strong>Hotel Reservas</strong> oferece uma experiência única de hospedagem, combinando conforto,
-            elegância e um atendimento de excelência. Nosso sistema foi desenvolvido para facilitar o gerenciamento de
-            estadias, permitindo o controle ágil de quartos e reservas.
-          </p>
-          <p style="line-height: 1.6; color: #555; margin-bottom: 15px;">
-            Seja para viagens de negócios ou momentos de lazer em família, dispomos de acomodações que se adaptam
-            perfeitamente às suas necessidades, desde quartos Standard até Suítes de Luxo.
-          </p>
+          <p>O <strong>Hotel Reservas</strong> oferece uma experiência única de hospedagem, combinando conforto e
+            atendimento de excelência.</p>
           <br>
+          <p>Dispomos de quartos Standard, Luxo e Suite para atender todos os perfis de hóspede.</p>
         </div>
-      </section>
+      </div>
 
-    </main>
+    </div>
   </div>
 
-  <div id="modal-confirmacao" class="fundo-modal" style="display:none;">
+  <div id="modal" class="fundo-modal" style="display:none;">
     <div class="janela-modal">
       <h3 id="modal-titulo">Excluir</h3>
       <p id="modal-mensagem">Deseja realmente excluir?</p>
       <div class="botoes-modal">
         <button class="botao-cinza" onclick="fecharModal()">Cancelar</button>
-        <button id="botao-modal-confirmar" class="botao-vermelho">Excluir</button>
+        <button id="botao-confirmar" class="botao-vermelho">Excluir</button>
       </div>
     </div>
   </div>
