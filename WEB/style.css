@@ -145,15 +145,12 @@ body {
   margin-top: 10px;
 }
 
-/* ==========================================================================
-   ALTERADO: Caixa do formulário de cadastro ocupando a largura total disponível
-   ========================================================================== */
 .caixa-formulario {
   background: white;
   padding: 30px;
   border-radius: 8px;
-  width: 100%; /* Faz ocupar toda a largura do .conteudo-principal */
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Um detalhe extra para ficar bonito */
+  width: 100%; 
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
 }
 
 .grupo-campo {
