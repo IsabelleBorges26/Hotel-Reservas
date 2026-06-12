@@ -194,11 +194,6 @@ Ao clicar no botão de exclusão, uma confirmação é exibida antes da remoçã
 # 🚀 Passo a Passo para Execução do Projeto
 
 ## 1. Clonar o Repositório
-
-```bash
-git clone https://github.com/seu-usuario/hotelreservas.git
-```
-
 ## 2. Acessar a Pasta da API
 
 ```bash
